@@ -19,10 +19,10 @@
 
     <!-- Category Filter Tabs above Reels -->
     <div class="category-tabs" style="display: flex; gap: 10px; margin-bottom: 20px; justify-content: center; flex-wrap: wrap; width: 100%;">
-        <button onclick="filterCategory('all', this)" class="btn-3d category-tab-btn active-tab-btn" style="background-color: var(--color-purple); color: white; border-bottom: 5px solid var(--color-purple-shadow); min-width: 110px; padding: 8px 16px;">
+        <button onclick="filterCategory('all', this)" class="btn-3d category-tab-btn" style="background-color: var(--color-yellow); color: #4A3B00; border-bottom: 5px solid var(--color-yellow-shadow); min-width: 110px; padding: 8px 16px;">
             🕉️ All
         </button>
-        <button onclick="filterCategory('mantra', this)" class="btn-3d category-tab-btn" style="background-color: var(--color-yellow); color: #4A3B00; border-bottom: 5px solid var(--color-yellow-shadow); min-width: 110px; padding: 8px 16px;">
+        <button onclick="filterCategory('mantra', this)" class="btn-3d category-tab-btn active-tab-btn" style="background-color: var(--color-purple); color: white; border-bottom: 5px solid var(--color-purple-shadow); min-width: 110px; padding: 8px 16px;">
             📿 Mantras
         </button>
         <button onclick="filterCategory('aarti', this)" class="btn-3d category-tab-btn" style="background-color: var(--color-yellow); color: #4A3B00; border-bottom: 5px solid var(--color-yellow-shadow); min-width: 110px; padding: 8px 16px;">
@@ -80,7 +80,7 @@
         });
     @endforeach
 
-    filteredLessons = [...allLessons];
+    filteredLessons = allLessons.filter(l => l.contentType === 'mantra');
 
     document.addEventListener('DOMContentLoaded', () => {
         renderReels();
